@@ -8,7 +8,7 @@
 
 This is a systems-first index. It asks where a technique sits in the execution stack, which hardware units it coordinates, and which physical constraint it relieves. It is not a leaderboard of small language models.
 
-`Last verified: 2026-11-19`
+`Last verified: 2026-11-28`
 
 ## Contents
 
@@ -48,6 +48,7 @@ Hardware tags describe the units exercised by the work:
 | `[Mobile-GPU]` | Adreno, Mali, Apple GPU, or another mobile GPU |
 | `[ARM-CPU]` | ARM application processors |
 | `[NPU]` | NPU when the public record does not name a specific vendor unit |
+| `[FPGA]` | FPGA or programmable edge fabric |
 | `[PIM]` | Processing in or near memory |
 
 Bottleneck tags describe the primary constraint:
@@ -71,6 +72,7 @@ System tags describe the kind of contribution:
 | `[Engine]` | End-to-end runtime or deployment system |
 | `[Flash]` | Weight or state streams from external storage |
 | `[Mobile]` | Mobile-class device when a more specific unit tag is unavailable |
+| `[Edge]` | Edge deployment when a more specific processor tag is unavailable |
 | `[MoE]` | Expert routing or expert residency is central |
 | `[OS]` | Operating-system memory or resource policy is central |
 
@@ -92,6 +94,8 @@ System tags describe the kind of contribution:
 | [RS-Infer: A Fast and Secure LLM Inference System for Mobile Devices with Recallable Resource Isolation](https://doi.org/10.1145/3828523.3857080) | ATC 2026 | Adds recallable resource isolation so mobile LLM inference can retain performance while limiting interference and exposure. | `[Mobile-GPU]` `[NPU]` `[Schedule]` |
 | [EdgePace: Deadline- and Freshness-Aware LLM Scheduling on Unified-Memory Platforms](https://arxiv.org/abs/2610.37307) | arXiv 2026 | Protects foreground sensor-processing deadlines from LLM memory-bandwidth contention on unified-memory edge systems. | `[ARM-CPU]` `[Mobile-GPU]` `[NPU]` `[Schedule]` `[Energy]` |
 | [EStream: Fast and Memory-Efficient MoE Prefill through Expert Virtualization on Mobile NPUs](https://arxiv.org/abs/2609.06551) | arXiv 2026 | Virtualizes MoE experts to reduce prefill memory demand on mobile NPUs. | `[NPU]` `[MoE]` `[Prefill]` `[Offload]` |
+| [HyCoInfer: Cloud-Edge Collaborative Inference for Large Language Models on Heterogeneous GPU-FPGA Architectures](https://arxiv.org/abs/2611.22086) | arXiv 2026 | Assigns prefill to cloud GPUs and disaggregated decoding across cloud GPUs and edge FPGAs while managing capacity and KV transfer over wide-area links. | `[Mobile-GPU]` `[FPGA]` `[KV]` `[Prefill]` `[Decode]` `[Schedule]` |
+| [EdgeALM: An Efficient and Unified Edge Accelerator for Large Audio Language Models via Full-Stack Hardware-Software Co-Design and Agent-Driven Recursive Optimization](https://arxiv.org/abs/2611.30216) | arXiv 2026 | Co-designs quantization, vocabulary pruning, a disaggregated matrix-convolution architecture, and recursive Agent optimization for edge audio-language models. | `[FPGA]` `[Quant]` `[Schedule]` `[Engine]` |
 
 ## Memory wall, offloading, and KV state
 
@@ -110,6 +114,8 @@ System tags describe the kind of contribution:
 | [TierKV: Long-Context On-Device LLMs via Predictive Multi-Tier KV Caching](https://arxiv.org/abs/2609.21172) | arXiv 2026 | Predicts KV placement across memory tiers to retain long-context state within on-device capacity. | `[Mobile]` `[KV]` `[Decode]` `[Offload]` |
 | [GAAC: Lossless KV Compression for Bandwidth-Efficient LLM Inference on Personal Devices](https://arxiv.org/abs/2610.38210) | arXiv 2026 | Compresses KV state without changing model outputs to reduce the decode-time memory-bandwidth cost on personal devices. | `[Mobile]` `[KV]` `[Decode]` |
 | [PhaseGate: Phase-Aware CPU Retrieval Scheduling for On-Device LLMs on Unified Memory](https://arxiv.org/abs/2610.04537) | arXiv 2026 | Schedules CPU-side retrieval around inference phases on unified-memory devices. | `[ARM-CPU]` `[KV]` `[Decode]` `[Schedule]` |
+| [CarrierKV: An Edge LLM Accelerator with Positional Carrier Decomposition for Low-Bit KV Cache](https://arxiv.org/abs/2611.26857) | arXiv 2026 | Separates the RoPE positional carrier from the content component so low-bit KV formats retain signal quality while reducing DRAM traffic. | `[Mobile]` `[KV]` `[Quant]` `[Decode]` |
+| [FOSCAR: Accelerating Decode Attention over 2- and 4-Bit KV Caches through Affine Folding](https://arxiv.org/abs/2611.09722) | arXiv 2026 | Folds KV quantization scale and offset into the other attention operand or output to reduce instruction overhead in low-bit decode attention. | `[Mobile-GPU]` `[KV]` `[Quant]` `[Decode]` |
 
 ## Speculative decoding and adaptive execution
 
@@ -132,6 +138,8 @@ System tags describe the kind of contribution:
 | [FlatQuant: Flatness Matters for LLM Quantization](https://arxiv.org/abs/2410.09426) | arXiv 2024 | Optimizes transforms for flatter weight and activation ranges while considering deployment overhead. | `[Quant]` `[NPU]` |
 | [Quant.npu: Enabling Efficient Mobile NPU Inference for on-device LLMs via Fully Static Quantization](https://arxiv.org/abs/2605.20295) | arXiv 2026 | Converts dynamic LLM behavior into an NPU-executable static quantization contract and measures the resulting constraints. | `[NPU]` `[Quant]` `[Schedule]` |
 | [High-Throughput Non-uniformly Quantized 3-bit LLM Inference](https://doi.org/10.1145/3774934.3786423) | PPoPP 2026 | Designs inference support for non-uniform 3-bit representations instead of assuming uniform integer formats. | `[Quant]` `[Decode]` |
+| [BitLLM: Efficient Low-Bit, Conversion-Hiding LLM Decoding on Mobile GPUs](https://arxiv.org/abs/2611.00547) | arXiv 2026 | Hides quantized-to-floating conversion and regularizes memory access for low-bit decoding on mobile GPUs. | `[Mobile-GPU]` `[Quant]` `[KV]` `[Decode]` |
+| [SPARTA: A Sparse Ternary LLM Accelerator with Adaptive Attention and Unified Datapath for Long-Context Edge Inference](https://arxiv.org/abs/2610.34824) | arXiv 2026 | Uses a unified ternary linear and attention datapath with phase-aware sparse dataflow for long-context edge inference. | `[Edge]` `[Quant]` `[KV]` `[Prefill]` `[Decode]` |
 
 ## Engines and runtimes
 
@@ -184,6 +192,7 @@ Mamba-family and hybrid recurrent models reduce attention KV growth, but they st
 | [When NPUs Are Not Always Faster: A Stage-Level Analysis of Mobile LLM Inference](https://arxiv.org/abs/2605.27435) | arXiv 2026 | Attributes end-to-end outcomes to stage-specific compute, transfer, and scheduling behavior. | `[NPU]` `[Char]` |
 | [MNN-LLM: A Generic Inference Engine for Fast Large Language Model Deployment on Mobile Devices](https://doi.org/10.1145/3700410.3702126) | ACM Multimedia Asia Workshops 2024 | Documents the MNN mobile LLM engine, including device deployment and runtime optimizations. | `[ARM-CPU]` `[Mobile-GPU]` `[Engine]` |
 | [Evaluating the Applicability of LLM Inference Optimizations on Apple Silicon](https://arxiv.org/abs/2610.31479) | arXiv 2026 | Compares KV pruning, speculative decoding, ported GPU kernels, and post-training quantization on Apple Silicon under a common decode workload. | `[ARM-CPU]` `[Mobile-GPU]` `[Char]` |
+| [EdgeKernelBench: Unified LLM-Driven Kernel Generation for Edge Backends](https://arxiv.org/abs/2610.24648) | arXiv 2026 | Connects a unified IR and hierarchical benchmark across fragmented edge hardware backends to evaluate LLM-generated edge kernels. | `[Edge]` `[Engine]` `[Char]` |
 
 ## Reading paths
 
