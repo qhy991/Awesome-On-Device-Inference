@@ -8,7 +8,7 @@
 
 This is a systems-first index. It asks where a technique sits in the execution stack, which hardware units it coordinates, and which physical constraint it relieves. It is not a leaderboard of small language models.
 
-`Last verified: 2026-11-28`
+`Last verified: 2026-12-03`
 
 ## Contents
 
@@ -163,6 +163,7 @@ The support matrix is a starting point, not a conformance claim. Check the linke
 
 | Work | Venue | Why it matters | Tags |
 | --- | --- | --- | --- |
+| [EngineTailor: Minimal Complete Inference Engines for Agent-Driven Optimization](https://arxiv.org/abs/2611.37129) | DAI '26 | Gives each model-device-workload target a minimal complete engine and admits Agent changes only after independent correctness and target-specific performance verification. | `[Mobile]` `[Engine]` `[Schedule]` |
 | [Building Fully On-Device GUI Agents with Mobile NPUs](https://arxiv.org/abs/2611.20772) | arXiv 2026 | Redesigns iterative GUI-agent inference around its long-input, short-output workload to run fully on a mobile NPU. | `[NPU]` `[Mobile]` `[Prefill]` `[Decode]` `[Engine]` |
 | [EngineAgent: Agentizing On-Device LLM Inference Engines with Inference Stack Hierarchy Awareness and Hardware Abilities](https://arxiv.org/abs/2611.14356) | arXiv 2026 | Separates reusable engine and hardware knowledge from model-specific changes to automate model enablement across conversion, graphs, operators, and backends. | `[Mobile]` `[Engine]` `[Schedule]` |
 
