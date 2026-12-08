@@ -26,6 +26,10 @@ Use the strongest public record available.
 
 Do not copy a benchmark number without its protocol. Do not describe a backend as supported when the only evidence is a roadmap item, an out-of-tree patch, or an unverified social post.
 
+Record `first_author`, `corresponding_author`, and `affiliation` for new paper
+entries. Use `-` when the primary source does not identify a corresponding
+author. Do not infer correspondence from author order.
+
 ## Entry format
 
 Use the table for the entry's primary bottleneck. Keep the description factual and narrow. Name the mechanism, then name the hardware or phase it affects.
