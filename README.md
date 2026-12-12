@@ -8,7 +8,7 @@
 
 This is a systems-first index. It asks where a technique sits in the execution stack, which hardware units it coordinates, and which physical constraint it relieves. It is not a leaderboard of small language models.
 
-`Last verified: 2026-12-08`
+`Last verified: 2026-12-12`
 
 ## Contents
 
@@ -80,6 +80,8 @@ System tags describe the kind of contribution:
 
 | Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
+| [Optimizing LLM Inference on Heterogeneous Edge SoCs with Operator-Level Controls](https://arxiv.org/abs/2612.05714) |Hanzhang Ma|-|Technical University of Munich; Huawei Hilbert Research Center; Paderborn University| arXiv 2026 | Places matrix multiplications at operator granularity across CPU and NPU based on tensor shape, accelerator configuration, and addressable-memory limits. | `[ARM-CPU]` `[NPU]` `[Prefill]` `[Decode]` `[Schedule]` |
+| [EdgeVisor: Breaking the Optimization Deadlock in Collaborative LLM Inference across Mobile Devices](https://arxiv.org/abs/2612.08632) |Yanhui Bian|-|Beijing Jiaotong University; Beijing University of Posts and Telecommunications; MBZUAI; University of Electronic Science and Technology of China| arXiv 2026 | Coordinates dynamic partitioning and migration for collaborative mobile inference under transient hardware and wireless-network conditions. | `[Mobile]` `[Schedule]` `[KV]` `[Energy]` |
 | [HELIX: HEterogeneous LLM Inference with FleXible and Fine-Grained Partitioning](https://arxiv.org/abs/2611.06513) |Victoria Clerico|Victoria Clerico|IBM Research–Zurich; TU Dresden; IBM Research–Silicon Valley| arXiv 2026 | Discovers and dispatches operator-level partitions across heterogeneous accelerators instead of fixing entire phases to one unit. | `[Mobile-GPU]` `[NPU]` `[Prefill]` `[Decode]` `[Schedule]` |
 | [Fast On-device LLM Inference with NPUs](https://doi.org/10.1145/3669940.3707239) |-|-|-| ASPLOS 2025 | Splits prompt work into reusable NPU graph chunks and offloads unsupported or outlier-sensitive work to CPU or GPU components. | `[Hexagon]` `[Mobile-GPU]` `[Prefill]` `[Schedule]` |
 | [Characterizing Mobile SoC for Accelerating Heterogeneous LLM Inference](https://doi.org/10.1145/3731569.3764808) |-|-|-| SOSP 2025 | Connects mobile SoC measurements to GPU + NPU partitioning decisions and identifies the cost of moving intermediate tensors. | `[Mobile-GPU]` `[NPU]` `[Schedule]` `[Char]` |
@@ -185,6 +187,7 @@ Mamba-family and hybrid recurrent models reduce attention KV growth, but they st
 
 | Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
+| [EdgeEnergyBench Technical Report: Power-Trace Alignment and Energy-Efficiency Analysis for Heterogeneous Mobile SoCs](https://arxiv.org/abs/2612.13725) |Huan Yang|Deyu Zhang|Central South University| arXiv 2026 | Aligns power traces with framework, backend, and device events to explain energy differences across heterogeneous mobile SoCs. | `[Mobile]` `[NPU]` `[Energy]` `[Char]` |
 | [MELTing Point: Mobile Evaluation of Language Transformers](https://doi.org/10.1145/3636534.3690668) |-|-|-| MobiCom 2024 | Evaluates language transformers on mobile devices and records sustained runtime behavior rather than peak throughput. | `[Mobile]` `[Char]` `[Energy]` |
 | [Is Your NPU Ready for LLMs? Dissecting the Hidden Efficiency Bottlenecks in Mobile LLM Inference](https://arxiv.org/abs/2607.05475) |-|-|-| arXiv 2026 | Breaks NPU efficiency into cache, bandwidth, dispatch, synchronization, DVFS, and framework costs. | `[NPU]` `[Char]` `[Energy]` |
 | [LLM Inference at the Edge: Mobile, NPU, and GPU Performance Efficiency Trade-offs Under Sustained Load](https://arxiv.org/abs/2603.23640) |-|-|-| arXiv 2026 | Compares edge processors under sustained load and makes thermal and power drift part of the result. | `[NPU]` `[Mobile-GPU]` `[Char]` `[Energy]` |
