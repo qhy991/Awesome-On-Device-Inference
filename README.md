@@ -8,7 +8,7 @@
 
 This is a systems-first index. It asks where a technique sits in the execution stack, which hardware units it coordinates, and which physical constraint it relieves. It is not a leaderboard of small language models.
 
-`Last verified: 2026-12-12`
+`Last verified: 2026-12-14`
 
 ## Contents
 
@@ -103,6 +103,8 @@ System tags describe the kind of contribution:
 
 | Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
+| [Myla: Maximizing Yield on Lean Hardware for Resource-Constrained MoE Inference](https://arxiv.org/abs/2612.13878) |Sanjali Yadav|-|University of Maryland, College Park| arXiv 2026 | Treats the CPU as a first-class engine on lean CPU-GPU systems and keeps expert weights stationary during decode to avoid repeated PCIe transfers. | `[MoE]` `[Offload]` `[Schedule]` `[Decode]` |
+| [MoEWeaver: Efficient and Accurate MoE Inference on Resource-Constrained Devices](https://arxiv.org/abs/2612.13719) |Xiangwen Zhuge|-|Tsinghua University| arXiv 2026 | Splits experts into shared GPU-resident Bases and CPU-resident Deltas to retain accuracy without giving up throughput on resource-constrained devices. | `[MoE]` `[Offload]` `[Schedule]` |
 | [LLM in a flash: Efficient Large Language Model Inference with Limited Memory](https://arxiv.org/abs/2312.11514) |-|-|-| ACL 2024 | Streams weights from flash and changes memory access shape to run models larger than available DRAM. | `[Flash]` `[Decode]` `[Offload]` |
 | [EdgeMoE: Empowering Sparse Large Language Models on Mobile Devices](https://arxiv.org/abs/2308.14352) |-|-|-| arXiv 2024 | Keeps routing state resident while moving selected MoE experts between storage and compute. | `[ARM-CPU]` `[Offload]` `[MoE]` |
 | [STI: Turbocharge NLP Inference at the Edge via Elastic Pipelining](https://doi.org/10.1145/3575693.3575698) |-|-|-| ASPLOS 2023 | Pipelines bit-layer weight loading with computation to hide flash latency during bandwidth-bound transformer inference. | `[ARM-CPU]` `[Offload]` `[Decode]` |
@@ -123,6 +125,7 @@ System tags describe the kind of contribution:
 
 | Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
+| [ELIAS: Efficient LLM Inference via Adaptive Speculative Decoding in the Collaborative Edge-Cloud Continuum](https://arxiv.org/abs/2612.13901) |Songyuan Li|Songyuan Li|Aston University; Queen Mary University of London| arXiv 2026 | Adapts edge draft-model placement and speculative length to query and device behavior so edge-cloud speculative decoding keeps cloud-level output quality. | `[Edge]` `[Decode]` `[Schedule]` |
 | [SpecRelay: Amortize or Avoid the Round Trip in Edge-Cloud Speculative Decoding](https://arxiv.org/abs/2611.18963) |Jai Jain|Yingyan (Celine) Lin; Hyesoon Kim|Georgia Institute of Technology; Apple| arXiv 2026 | Reduces synchronous edge-cloud draft-verify stalls by amortizing verification round trips or avoiding cloud verification when local reasoning suffices. | `[Mobile]` `[Decode]` `[Schedule]` |
 | [MobiInfer: Accelerating On-Device GUI Agents with Workload-Aware Inference](https://arxiv.org/abs/2611.08496) |Siming Chen|-|Tsinghua University; Shanghai Jiao Tong University| arXiv 2026 | Built on MNN, it reuses trajectory prefixes, specializes output vocabulary by phase, and uses schema-guided speculative decoding for GUI-agent loops. | `[Mobile]` `[Prefill]` `[Decode]` `[KV]` `[Schedule]` |
 | [LLMCad: Fast and Scalable On-device Large Language Model Inference](https://arxiv.org/abs/2309.04255) |-|-|-| arXiv 2023 | Uses a small draft model and tree-shaped verification to trade extra on-device compute for fewer bandwidth-bound decode steps. | `[Mobile]` `[Decode]` `[Schedule]` |
@@ -132,6 +135,7 @@ System tags describe the kind of contribution:
 
 | Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
+| [RegLUT: Register-Blocked Lookup for Batched Ternary LLM Inference on Edge CPUs](https://arxiv.org/abs/2612.08817) |Bao Q. Tran|-|VinUniversity| arXiv 2026 | Keeps LUT partial sums in vector registers so batched ternary prefill on edge CPUs beats multiply kernels while staying bit-exact. | `[ARM-CPU]` `[Quant]` `[Prefill]` |
 | [ACSeL: Adaptive Configuration Search for Hardware-Constrained LLM Inference](https://arxiv.org/abs/2611.07570) |Bokun Wang|-|University of Texas at Austin| arXiv 2026 | Searches model size, batch size, quantization algorithm, and mixed-precision recipes under explicit memory and latency constraints. | `[Quant]` `[Schedule]` `[Energy]` |
 | [T-MAC: CPU Renaissance via Table Lookup for Low-Bit LLM Deployment on Edge](https://doi.org/10.1145/3689031.3696099) |-|-|-| EuroSys 2025 | Replaces unpack-and-multiply low-bit GEMV with table lookups tuned for edge CPUs. | `[ARM-CPU]` `[Quant]` `[Decode]` |
 | [AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration](https://arxiv.org/abs/2306.00978) |-|-|-| MLSys 2024 | Protects salient weight channels using activation statistics and targets efficient low-bit inference kernels. | `[Quant]` `[Decode]` |
@@ -165,6 +169,7 @@ The support matrix is a starting point, not a conformance claim. Check the linke
 
 | Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
+| [LLMXray: Automated Reconstruction of On-Device Foundation Models from Mobile Applications](https://arxiv.org/abs/2612.08650) |Mohammed Al Duniawi|-|Florida International University; University of Illinois Urbana-Champaign; The University of Texas at Arlington| arXiv 2026 | Reconstructs executable on-device LLM deployments from Android apps by correlating static evidence with runtime observations across heterogeneous runtimes. | `[Mobile]` `[Engine]` |
 | [EngineTailor: Minimal Complete Inference Engines for Agent-Driven Optimization](https://arxiv.org/abs/2611.37129) |Haiyan Qin|Yu Wang; Wang Kang|Beihang University; Fudan University; Infinigence AI; Shanghai Jiao Tong University; Tsinghua University| DAI '26 | Gives each model-device-workload target a minimal complete engine and admits Agent changes only after independent correctness and target-specific performance verification. | `[Mobile]` `[Engine]` `[Schedule]` |
 | [Building Fully On-Device GUI Agents with Mobile NPUs](https://arxiv.org/abs/2611.20772) |Zhe Dong|-|Beijing Institute of Technology; Tsinghua University| arXiv 2026 | Redesigns iterative GUI-agent inference around its long-input, short-output workload to run fully on a mobile NPU. | `[NPU]` `[Mobile]` `[Prefill]` `[Decode]` `[Engine]` |
 | [EngineAgent: Agentizing On-Device LLM Inference Engines with Inference Stack Hierarchy Awareness and Hardware Abilities](https://arxiv.org/abs/2611.14356) |Zhengxiang Huang|Chaoyue Niu|Alibaba Group; Shanghai Jiao Tong University| arXiv 2026 | Separates reusable engine and hardware knowledge from model-specific changes to automate model enablement across conversion, graphs, operators, and backends. | `[Mobile]` `[Engine]` `[Schedule]` |
