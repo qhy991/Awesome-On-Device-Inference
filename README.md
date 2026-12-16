@@ -85,50 +85,93 @@ System tags describe the kind of contribution:
 
 ## Heterogeneous NPU and GPU co-execution
 
+[Operator placement and graph partitioning](#operator-placement-and-graph-partitioning) · [Prefill and decode scheduling](#prefill-and-decode-scheduling) · [Resource isolation and device constraints](#resource-isolation-and-device-constraints) · [Distributed inference](#distributed-inference)
+
+#### Operator placement and graph partitioning
+
 | Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Optimizing LLM Inference on Heterogeneous Edge SoCs with Operator-Level Controls](https://arxiv.org/abs/2612.05714) |Hanzhang Ma|-|Technical University of Munich; Huawei Hilbert Research Center; Paderborn University| arXiv 2026 | Places matrix multiplications at operator granularity across CPU and NPU based on tensor shape, accelerator configuration, and addressable-memory limits. | `[ARM-CPU]` `[NPU]` `[Prefill]` `[Decode]` `[Schedule]` |
-| [EdgeVisor: Breaking the Optimization Deadlock in Collaborative LLM Inference across Mobile Devices](https://arxiv.org/abs/2612.08632) |Yanhui Bian|-|Beijing Jiaotong University; Beijing University of Posts and Telecommunications; MBZUAI; University of Electronic Science and Technology of China| arXiv 2026 | Coordinates dynamic partitioning and migration for collaborative mobile inference under transient hardware and wireless-network conditions. | `[Mobile]` `[Schedule]` `[KV]` `[Energy]` |
 | [HELIX: HEterogeneous LLM Inference with FleXible and Fine-Grained Partitioning](https://arxiv.org/abs/2611.06513) |Victoria Clerico|Victoria Clerico|IBM Research–Zurich; TU Dresden; IBM Research–Silicon Valley| arXiv 2026 | Discovers and dispatches operator-level partitions across heterogeneous accelerators instead of fixing entire phases to one unit. | `[Mobile-GPU]` `[NPU]` `[Prefill]` `[Decode]` `[Schedule]` |
 | [Fast On-device LLM Inference with NPUs](https://doi.org/10.1145/3669940.3707239) |-|-|-| ASPLOS 2025 | Splits prompt work into reusable NPU graph chunks and offloads unsupported or outlier-sensitive work to CPU or GPU components. | `[Hexagon]` `[Mobile-GPU]` `[Prefill]` `[Schedule]` |
 | [Characterizing Mobile SoC for Accelerating Heterogeneous LLM Inference](https://doi.org/10.1145/3731569.3764808) |-|-|-| SOSP 2025 | Connects mobile SoC measurements to GPU + NPU partitioning decisions and identifies the cost of moving intermediate tensors. | `[Mobile-GPU]` `[NPU]` `[Schedule]` `[Char]` |
-| [PowerInfer-2](https://arxiv.org/abs/2406.06282) |-|-|-| MobiSys 2024 | Runs a large sparse LLM on a smartphone through neuron-cluster scheduling, external-storage prefetch, and accelerator-specific placement. | `[ARM-CPU]` `[NPU]` `[Decode]` `[Offload]` |
-| [Scaling LLM Test-Time Compute with Mobile NPU on Smartphones](https://doi.org/10.1145/3767295.3769382) |-|-|-| EuroSys 2026 | Uses the mobile NPU for parallel test-time compute and studies the system support needed for multi-path sampling and verification. | `[NPU]` `[Decode]` `[Schedule]` `[Energy]` |
 | [CoDL](https://doi.org/10.1145/3498361.3538932) |-|-|-| MobiSys 2022 | Provides an early mobile CPU + GPU co-execution design using hybrid partitioning and synchronization-aware cost modeling. | `[ARM-CPU]` `[Mobile-GPU]` `[Prefill]` `[Schedule]` |
+| [HeteroMosaic: Exposing and Exploiting Heterogeneous Execution Opportunities for Energy-Efficient Edge LLM Inference](https://arxiv.org/abs/2607.12839) |-|-|-| arXiv 2026 | Searches for concurrent work across heterogeneous edge processors instead of mapping each phase to one fixed unit. | `[ARM-CPU]` `[Mobile-GPU]` `[NPU]` `[Schedule]` `[Energy]` |
+
+#### Prefill and decode scheduling
+
+| Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Scaling LLM Test-Time Compute with Mobile NPU on Smartphones](https://doi.org/10.1145/3767295.3769382) |-|-|-| EuroSys 2026 | Uses the mobile NPU for parallel test-time compute and studies the system support needed for multi-path sampling and verification. | `[NPU]` `[Decode]` `[Schedule]` `[Energy]` |
 | [Hybe: GPU-NPU Hybrid System for Efficient LLM Inference with Million-Token Context Window](https://doi.org/10.1145/3695053.3731051) |-|-|-| ISCA 2025 | Organizes long-context LLM work across GPU and NPU to keep attention useful at million-token scale. | `[Mobile-GPU]` `[NPU]` `[KV]` `[Schedule]` |
 | [HAWK: Heterogeneity-Aware KV Cache Transfer for Efficient GPU-NPU Phase-Disaggregated LLM Inference](https://arxiv.org/abs/2610.29873) |-|-|-| arXiv 2026 | Treats KV transfer as a first-class cost in phase-disaggregated GPU + NPU inference. | `[Mobile-GPU]` `[NPU]` `[KV]` `[Schedule]` |
-| [HeteroMosaic: Exposing and Exploiting Heterogeneous Execution Opportunities for Energy-Efficient Edge LLM Inference](https://arxiv.org/abs/2607.12839) |-|-|-| arXiv 2026 | Searches for concurrent work across heterogeneous edge processors instead of mapping each phase to one fixed unit. | `[ARM-CPU]` `[Mobile-GPU]` `[NPU]` `[Schedule]` `[Energy]` |
 | [When NPUs Are Not Always Faster: A Stage-Level Analysis of Mobile LLM Inference](https://arxiv.org/abs/2605.27435) |-|-|-| arXiv 2026 | Separates prefill, decode, and transfer stages to explain why the nominally faster NPU can lose end to end. | `[NPU]` `[Prefill]` `[Decode]` `[Char]` |
+| [EStream: Fast and Memory-Efficient MoE Prefill through Expert Virtualization on Mobile NPUs](https://arxiv.org/abs/2609.06551) |-|-|-| arXiv 2026 | Virtualizes MoE experts to reduce prefill memory demand on mobile NPUs. | `[NPU]` `[MoE]` `[Prefill]` `[Offload]` |
+
+#### Resource isolation and device constraints
+
+| Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| [PowerInfer-2](https://arxiv.org/abs/2406.06282) |-|-|-| MobiSys 2024 | Runs a large sparse LLM on a smartphone through neuron-cluster scheduling, external-storage prefetch, and accelerator-specific placement. | `[ARM-CPU]` `[NPU]` `[Decode]` `[Offload]` |
 | [YODA: Engine-Level Design for Energy-Efficient LLM Inference on Mobile Devices](https://doi.org/10.1109/tmc.2026.3751036) |-|-|-| IEEE TMC 2026 | Optimizes the engine and runtime path around mobile energy behavior rather than arithmetic throughput alone. | `[NPU]` `[Energy]` `[Schedule]` |
 | [RS-Infer: A Fast and Secure LLM Inference System for Mobile Devices with Recallable Resource Isolation](https://doi.org/10.1145/3828523.3857080) |-|-|-| ATC 2026 | Adds recallable resource isolation so mobile LLM inference can retain performance while limiting interference and exposure. | `[Mobile-GPU]` `[NPU]` `[Schedule]` |
 | [EdgePace: Deadline- and Freshness-Aware LLM Scheduling on Unified-Memory Platforms](https://arxiv.org/abs/2610.37307) |-|-|-| arXiv 2026 | Protects foreground sensor-processing deadlines from LLM memory-bandwidth contention on unified-memory edge systems. | `[ARM-CPU]` `[Mobile-GPU]` `[NPU]` `[Schedule]` `[Energy]` |
-| [EStream: Fast and Memory-Efficient MoE Prefill through Expert Virtualization on Mobile NPUs](https://arxiv.org/abs/2609.06551) |-|-|-| arXiv 2026 | Virtualizes MoE experts to reduce prefill memory demand on mobile NPUs. | `[NPU]` `[MoE]` `[Prefill]` `[Offload]` |
-| [HyCoInfer: Cloud-Edge Collaborative Inference for Large Language Models on Heterogeneous GPU-FPGA Architectures](https://arxiv.org/abs/2611.22086) |Zewen Huang|-|Tsinghua University| arXiv 2026 | Assigns prefill to cloud GPUs and disaggregated decoding across cloud GPUs and edge FPGAs while managing capacity and KV transfer over wide-area links. | `[Mobile-GPU]` `[FPGA]` `[KV]` `[Prefill]` `[Decode]` `[Schedule]` |
 | [EdgeALM: An Efficient and Unified Edge Accelerator for Large Audio Language Models via Full-Stack Hardware-Software Co-Design and Agent-Driven Recursive Optimization](https://arxiv.org/abs/2611.30216) |Chenglin Yang|Xinpeng Xing; Dihu Chen|Sun Yat-sen University| arXiv 2026 | Co-designs quantization, vocabulary pruning, a disaggregated matrix-convolution architecture, and recursive Agent optimization for edge audio-language models. | `[FPGA]` `[Quant]` `[Schedule]` `[Engine]` |
+
+#### Distributed inference
+
+| Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| [EdgeVisor: Breaking the Optimization Deadlock in Collaborative LLM Inference across Mobile Devices](https://arxiv.org/abs/2612.08632) |Yanhui Bian|-|Beijing Jiaotong University; Beijing University of Posts and Telecommunications; MBZUAI; University of Electronic Science and Technology of China| arXiv 2026 | Coordinates dynamic partitioning and migration for collaborative mobile inference under transient hardware and wireless-network conditions. | `[Mobile]` `[Schedule]` `[KV]` `[Energy]` |
+| [HyCoInfer: Cloud-Edge Collaborative Inference for Large Language Models on Heterogeneous GPU-FPGA Architectures](https://arxiv.org/abs/2611.22086) |Zewen Huang|-|Tsinghua University| arXiv 2026 | Assigns prefill to cloud GPUs and disaggregated decoding across cloud GPUs and edge FPGAs while managing capacity and KV transfer over wide-area links. | `[Mobile-GPU]` `[FPGA]` `[KV]` `[Prefill]` `[Decode]` `[Schedule]` |
 
 [↑ Back to index](#contents)
 
 ## Memory wall, offloading, and KV state
 
+[Expert residency](#expert-residency) · [Weight streaming](#weight-streaming) · [KV placement and reuse](#kv-placement-and-reuse) · [KV compression](#kv-compression) · [Shared memory and operating systems](#shared-memory-and-operating-systems)
+
+#### Expert residency
+
 | Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Myla: Maximizing Yield on Lean Hardware for Resource-Constrained MoE Inference](https://arxiv.org/abs/2612.13878) |Sanjali Yadav|-|University of Maryland, College Park| arXiv 2026 | Treats the CPU as a first-class engine on lean CPU-GPU systems and keeps expert weights stationary during decode to avoid repeated PCIe transfers. | `[MoE]` `[Offload]` `[Schedule]` `[Decode]` |
 | [MoEWeaver: Efficient and Accurate MoE Inference on Resource-Constrained Devices](https://arxiv.org/abs/2612.13719) |Xiangwen Zhuge|-|Tsinghua University| arXiv 2026 | Splits experts into shared GPU-resident Bases and CPU-resident Deltas to retain accuracy without giving up throughput on resource-constrained devices. | `[MoE]` `[Offload]` `[Schedule]` |
-| [LLM in a flash: Efficient Large Language Model Inference with Limited Memory](https://arxiv.org/abs/2312.11514) |-|-|-| ACL 2024 | Streams weights from flash and changes memory access shape to run models larger than available DRAM. | `[Flash]` `[Decode]` `[Offload]` |
 | [EdgeMoE: Empowering Sparse Large Language Models on Mobile Devices](https://arxiv.org/abs/2308.14352) |-|-|-| arXiv 2024 | Keeps routing state resident while moving selected MoE experts between storage and compute. | `[ARM-CPU]` `[Offload]` `[MoE]` |
+| [D²MoE: Dual Routing and Dynamic Scheduling for Efficient On-Device MoE-based LLM Serving](https://arxiv.org/abs/2504.15299) |-|-|-| arXiv 2025 | Couples expert routing with dynamic scheduling to control memory residency and compute placement for local MoE serving. | `[MoE]` `[Offload]` `[Schedule]` |
+
+#### Weight streaming
+
+| Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| [LLM in a flash: Efficient Large Language Model Inference with Limited Memory](https://arxiv.org/abs/2312.11514) |-|-|-| ACL 2024 | Streams weights from flash and changes memory access shape to run models larger than available DRAM. | `[Flash]` `[Decode]` `[Offload]` |
 | [STI: Turbocharge NLP Inference at the Edge via Elastic Pipelining](https://doi.org/10.1145/3575693.3575698) |-|-|-| ASPLOS 2023 | Pipelines bit-layer weight loading with computation to hide flash latency during bandwidth-bound transformer inference. | `[ARM-CPU]` `[Offload]` `[Decode]` |
 | [FlexInfer: Breaking Memory Constraint via Flexible and Efficient Offloading for On-Device LLM Inference](https://arxiv.org/abs/2503.03777) |-|-|-| arXiv 2025 | Schedules tensor offloading around on-device memory limits and reuse opportunities. | `[Offload]` `[Decode]` |
-| [D²MoE: Dual Routing and Dynamic Scheduling for Efficient On-Device MoE-based LLM Serving](https://arxiv.org/abs/2504.15299) |-|-|-| arXiv 2025 | Couples expert routing with dynamic scheduling to control memory residency and compute placement for local MoE serving. | `[MoE]` `[Offload]` `[Schedule]` |
-| [NPUGen: NPU as KV Generator for Stable Long-Context Mobile LLM Inference](https://doi.org/10.1145/3795866.3844480) |-|-|-| MobiCom 2026 | Uses the NPU specifically for KV generation and examines how that placement changes long-context stability and movement cost. | `[NPU]` `[KV]` `[Prefill]` `[Decode]` |
-| [ExoMem: OS-Governed Memory for Local Large-LLM Inference on Mobile Edge Devices](https://doi.org/10.1145/3795866.3844471) |-|-|-| MobiCom 2026 | Makes the operating system an actor in deciding how local LLM weights, KV state, and page traffic occupy memory. | `[OS]` `[KV]` `[Offload]` |
-| [Dynamic Flow, Static Graph: KV Cache Reuse for Efficient LLM Serving on Mobile NPUs](https://arxiv.org/abs/2609.34727) |-|-|-| arXiv 2026 | Reuses KV state around the static graph constraints imposed by mobile NPU runtimes. | `[NPU]` `[KV]` `[Decode]` |
-| [Rethinking Unified Memory for NPU-PIM Systems: Dual-View Memory for Dynamic Inference of LLM](https://arxiv.org/abs/2608.06989) |-|-|-| arXiv 2026 | Revisits unified memory for systems that combine NPU compute with near-memory processing. | `[NPU]` `[PIM]` `[KV]` `[Offload]` |
 | [Layer-wise CPU-GPU Scheduling for LLM Inference on Memory-Limited Consumer GPUs](https://arxiv.org/abs/2611.01393) |Naoto Sugiura|-|Keio University| arXiv 2026 | Runs selected decode layers on the CPU while asynchronously transferring weights to hide the transfer path for models larger than GPU memory. | `[ARM-CPU]` `[Mobile-GPU]` `[Decode]` `[Offload]` |
+
+#### KV placement and reuse
+
+| Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| [NPUGen: NPU as KV Generator for Stable Long-Context Mobile LLM Inference](https://doi.org/10.1145/3795866.3844480) |-|-|-| MobiCom 2026 | Uses the NPU specifically for KV generation and examines how that placement changes long-context stability and movement cost. | `[NPU]` `[KV]` `[Prefill]` `[Decode]` |
+| [Dynamic Flow, Static Graph: KV Cache Reuse for Efficient LLM Serving on Mobile NPUs](https://arxiv.org/abs/2609.34727) |-|-|-| arXiv 2026 | Reuses KV state around the static graph constraints imposed by mobile NPU runtimes. | `[NPU]` `[KV]` `[Decode]` |
 | [TierKV: Long-Context On-Device LLMs via Predictive Multi-Tier KV Caching](https://arxiv.org/abs/2609.21172) |-|-|-| arXiv 2026 | Predicts KV placement across memory tiers to retain long-context state within on-device capacity. | `[Mobile]` `[KV]` `[Decode]` `[Offload]` |
+
+#### KV compression
+
+| Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
 | [GAAC: Lossless KV Compression for Bandwidth-Efficient LLM Inference on Personal Devices](https://arxiv.org/abs/2610.38210) |-|-|-| arXiv 2026 | Compresses KV state without changing model outputs to reduce the decode-time memory-bandwidth cost on personal devices. | `[Mobile]` `[KV]` `[Decode]` |
-| [PhaseGate: Phase-Aware CPU Retrieval Scheduling for On-Device LLMs on Unified Memory](https://arxiv.org/abs/2610.04537) |-|-|-| arXiv 2026 | Schedules CPU-side retrieval around inference phases on unified-memory devices. | `[ARM-CPU]` `[KV]` `[Decode]` `[Schedule]` |
 | [CarrierKV: An Edge LLM Accelerator with Positional Carrier Decomposition for Low-Bit KV Cache](https://arxiv.org/abs/2611.26857) |Junyi Luo|-|Brown University; Google Research| arXiv 2026 | Separates the RoPE positional carrier from the content component so low-bit KV formats retain signal quality while reducing DRAM traffic. | `[Mobile]` `[KV]` `[Quant]` `[Decode]` |
 | [FOSCAR: Accelerating Decode Attention over 2- and 4-Bit KV Caches through Affine Folding](https://arxiv.org/abs/2611.09722) |Donglin Zhuang|Donglin Zhuang|Together AI; University of Sydney| arXiv 2026 | Folds KV quantization scale and offset into the other attention operand or output to reduce instruction overhead in low-bit decode attention. | `[Mobile-GPU]` `[KV]` `[Quant]` `[Decode]` |
+
+#### Shared memory and operating systems
+
+| Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| [ExoMem: OS-Governed Memory for Local Large-LLM Inference on Mobile Edge Devices](https://doi.org/10.1145/3795866.3844471) |-|-|-| MobiCom 2026 | Makes the operating system an actor in deciding how local LLM weights, KV state, and page traffic occupy memory. | `[OS]` `[KV]` `[Offload]` |
+| [Rethinking Unified Memory for NPU-PIM Systems: Dual-View Memory for Dynamic Inference of LLM](https://arxiv.org/abs/2608.06989) |-|-|-| arXiv 2026 | Revisits unified memory for systems that combine NPU compute with near-memory processing. | `[NPU]` `[PIM]` `[KV]` `[Offload]` |
+| [PhaseGate: Phase-Aware CPU Retrieval Scheduling for On-Device LLMs on Unified Memory](https://arxiv.org/abs/2610.04537) |-|-|-| arXiv 2026 | Schedules CPU-side retrieval around inference phases on unified-memory devices. | `[ARM-CPU]` `[KV]` `[Decode]` `[Schedule]` |
 
 [↑ Back to index](#contents)
 
@@ -146,15 +189,29 @@ System tags describe the kind of contribution:
 
 ## Low-bit kernels and quantization
 
+[Lookup tables on CPUs](#lookup-tables-on-cpus) · [Precision selection and outliers](#precision-selection-and-outliers) · [Accelerator data paths](#accelerator-data-paths)
+
+#### Lookup tables on CPUs
+
 | Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
 | [RegLUT: Register-Blocked Lookup for Batched Ternary LLM Inference on Edge CPUs](https://arxiv.org/abs/2612.08817) |Bao Q. Tran|-|VinUniversity| arXiv 2026 | Keeps LUT partial sums in vector registers so batched ternary prefill on edge CPUs beats multiply kernels while staying bit-exact. | `[ARM-CPU]` `[Quant]` `[Prefill]` |
-| [ACSeL: Adaptive Configuration Search for Hardware-Constrained LLM Inference](https://arxiv.org/abs/2611.07570) |Bokun Wang|-|University of Texas at Austin| arXiv 2026 | Searches model size, batch size, quantization algorithm, and mixed-precision recipes under explicit memory and latency constraints. | `[Quant]` `[Schedule]` `[Energy]` |
 | [T-MAC: CPU Renaissance via Table Lookup for Low-Bit LLM Deployment on Edge](https://doi.org/10.1145/3689031.3696099) |-|-|-| EuroSys 2025 | Replaces unpack-and-multiply low-bit GEMV with table lookups tuned for edge CPUs. | `[ARM-CPU]` `[Quant]` `[Decode]` |
+
+#### Precision selection and outliers
+
+| Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
+| [ACSeL: Adaptive Configuration Search for Hardware-Constrained LLM Inference](https://arxiv.org/abs/2611.07570) |Bokun Wang|-|University of Texas at Austin| arXiv 2026 | Searches model size, batch size, quantization algorithm, and mixed-precision recipes under explicit memory and latency constraints. | `[Quant]` `[Schedule]` `[Energy]` |
 | [AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration](https://arxiv.org/abs/2306.00978) |-|-|-| MLSys 2024 | Protects salient weight channels using activation statistics and targets efficient low-bit inference kernels. | `[Quant]` `[Decode]` |
 | [SpinQuant: LLM quantization with learned rotations](https://arxiv.org/abs/2405.16406) |-|-|-| ICLR 2025 | Learns rotations that reduce activation outliers before low-bit execution. | `[Quant]` `[NPU]` |
 | [QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs](https://arxiv.org/abs/2404.00456) |-|-|-| NeurIPS 2024 | Applies computational invariance and rotation to move difficult activation distributions toward fixed-point execution. | `[Quant]` `[NPU]` |
 | [FlatQuant: Flatness Matters for LLM Quantization](https://arxiv.org/abs/2410.09426) |-|-|-| arXiv 2024 | Optimizes transforms for flatter weight and activation ranges while considering deployment overhead. | `[Quant]` `[NPU]` |
+
+#### Accelerator data paths
+
+| Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
+| --- | --- | --- | --- | --- | --- | --- |
 | [Quant.npu: Enabling Efficient Mobile NPU Inference for on-device LLMs via Fully Static Quantization](https://arxiv.org/abs/2605.20295) |-|-|-| arXiv 2026 | Converts dynamic LLM behavior into an NPU-executable static quantization contract and measures the resulting constraints. | `[NPU]` `[Quant]` `[Schedule]` |
 | [High-Throughput Non-uniformly Quantized 3-bit LLM Inference](https://doi.org/10.1145/3774934.3786423) |-|-|-| PPoPP 2026 | Designs inference support for non-uniform 3-bit representations instead of assuming uniform integer formats. | `[Quant]` `[Decode]` |
 | [BitLLM: Efficient Low-Bit, Conversion-Hiding LLM Decoding on Mobile GPUs](https://arxiv.org/abs/2611.00547) |Hangyu Zheng|-|University of Arizona; University of Georgia; Western Digital Research| arXiv 2026 | Hides quantized-to-floating conversion and regularizes memory access for low-bit decoding on mobile GPUs. | `[Mobile-GPU]` `[Quant]` `[KV]` `[Decode]` |
