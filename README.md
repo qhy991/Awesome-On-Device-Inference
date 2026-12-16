@@ -1,29 +1,31 @@
-# Awesome On-Device Inference
+<div align="center">
 
-> A curated list of papers, engines, and hardware characterization for **On-Device & Mobile LLM Inference Systems**, focusing on **GPU + NPU heterogeneous co-execution** (Apple Silicon ANE, Qualcomm Hexagon), the memory wall, and low-bit kernels.
+# ![Awesome On-Device Inference](assets/banner.svg)
+
+**Mobile LLM inference** on Apple Silicon, Qualcomm Hexagon and other edge processors.
+
+**[Start here](#start-here) · [Engine matrix](#engines-and-runtimes) · [Reading paths](#reading-paths) · [Tag guide](#how-to-read-the-index) · [Contribute](#contributing)**
+
+</div>
+
+## Contents
+
+| System question | Reading list |
+| :--- | :--- |
+| **Where should each phase run?** | [GPU + NPU](#heterogeneous-npu-and-gpu-co-execution) · [Adaptive decoding](#speculative-decoding-and-adaptive-execution) |
+| **What fits in memory?** | [KV cache and offloading](#memory-wall-offloading-and-kv-state) · [Low-bit kernels](#low-bit-kernels-and-quantization) |
+| **What runs on a phone?** | [Architectures](#mobile-native-model-architectures) · [Engines](#engines-and-runtimes) · [Energy and benchmarks](#characterization-energy-and-benchmarks) |
+
+Last verified: 2026-12-14 · [License](#license)
+
+<details>
+<summary><b>View the inference stack and hardware constraints</b></summary>
 
 <p align="center">
   <img src="assets/hero.svg" alt="The on-device LLM stack and four constraints that shape inference systems" width="100%">
 </p>
 
-This is a systems-first index. It asks where a technique sits in the execution stack, which hardware units it coordinates, and which physical constraint it relieves. It is not a leaderboard of small language models.
-
-`Last verified: 2026-12-14`
-
-## Contents
-
-- [Start here](#start-here)
-- [How to read the index](#how-to-read-the-index)
-- [Heterogeneous NPU and GPU co-execution](#heterogeneous-npu-and-gpu-co-execution)
-- [Memory wall, offloading, and KV state](#memory-wall-offloading-and-kv-state)
-- [Speculative decoding and adaptive execution](#speculative-decoding-and-adaptive-execution)
-- [Low-bit kernels and quantization](#low-bit-kernels-and-quantization)
-- [Engines and runtimes](#engines-and-runtimes)
-- [Mobile-native model architectures](#mobile-native-model-architectures)
-- [Characterization, energy, and benchmarks](#characterization-energy-and-benchmarks)
-- [Reading paths](#reading-paths)
-- [Contributing](#contributing)
-- [License](#license)
+</details>
 
 ## Start here
 
@@ -38,6 +40,9 @@ The common lesson is that heterogeneous execution is a scheduling and data-movem
 ## How to read the index
 
 Each entry records the highest available publication status. `arXiv` means the public record is a preprint. `ACM`, `IEEE`, and named venues refer to peer-reviewed records when a DOI is available.
+
+<details>
+<summary><b>Hardware, bottleneck and system tags</b></summary>
 
 Hardware tags describe the units exercised by the work:
 
@@ -76,6 +81,8 @@ System tags describe the kind of contribution:
 | `[MoE]` | Expert routing or expert residency is central |
 | `[OS]` | Operating-system memory or resource policy is central |
 
+</details>
+
 ## Heterogeneous NPU and GPU co-execution
 
 | Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
@@ -99,6 +106,8 @@ System tags describe the kind of contribution:
 | [HyCoInfer: Cloud-Edge Collaborative Inference for Large Language Models on Heterogeneous GPU-FPGA Architectures](https://arxiv.org/abs/2611.22086) |Zewen Huang|-|Tsinghua University| arXiv 2026 | Assigns prefill to cloud GPUs and disaggregated decoding across cloud GPUs and edge FPGAs while managing capacity and KV transfer over wide-area links. | `[Mobile-GPU]` `[FPGA]` `[KV]` `[Prefill]` `[Decode]` `[Schedule]` |
 | [EdgeALM: An Efficient and Unified Edge Accelerator for Large Audio Language Models via Full-Stack Hardware-Software Co-Design and Agent-Driven Recursive Optimization](https://arxiv.org/abs/2611.30216) |Chenglin Yang|Xinpeng Xing; Dihu Chen|Sun Yat-sen University| arXiv 2026 | Co-designs quantization, vocabulary pruning, a disaggregated matrix-convolution architecture, and recursive Agent optimization for edge audio-language models. | `[FPGA]` `[Quant]` `[Schedule]` `[Engine]` |
 
+[↑ Back to index](#contents)
+
 ## Memory wall, offloading, and KV state
 
 | Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
@@ -121,6 +130,8 @@ System tags describe the kind of contribution:
 | [CarrierKV: An Edge LLM Accelerator with Positional Carrier Decomposition for Low-Bit KV Cache](https://arxiv.org/abs/2611.26857) |Junyi Luo|-|Brown University; Google Research| arXiv 2026 | Separates the RoPE positional carrier from the content component so low-bit KV formats retain signal quality while reducing DRAM traffic. | `[Mobile]` `[KV]` `[Quant]` `[Decode]` |
 | [FOSCAR: Accelerating Decode Attention over 2- and 4-Bit KV Caches through Affine Folding](https://arxiv.org/abs/2611.09722) |Donglin Zhuang|Donglin Zhuang|Together AI; University of Sydney| arXiv 2026 | Folds KV quantization scale and offset into the other attention operand or output to reduce instruction overhead in low-bit decode attention. | `[Mobile-GPU]` `[KV]` `[Quant]` `[Decode]` |
 
+[↑ Back to index](#contents)
+
 ## Speculative decoding and adaptive execution
 
 | Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
@@ -130,6 +141,8 @@ System tags describe the kind of contribution:
 | [MobiInfer: Accelerating On-Device GUI Agents with Workload-Aware Inference](https://arxiv.org/abs/2611.08496) |Siming Chen|-|Tsinghua University; Shanghai Jiao Tong University| arXiv 2026 | Built on MNN, it reuses trajectory prefixes, specializes output vocabulary by phase, and uses schema-guided speculative decoding for GUI-agent loops. | `[Mobile]` `[Prefill]` `[Decode]` `[KV]` `[Schedule]` |
 | [LLMCad: Fast and Scalable On-device Large Language Model Inference](https://arxiv.org/abs/2309.04255) |-|-|-| arXiv 2023 | Uses a small draft model and tree-shaped verification to trade extra on-device compute for fewer bandwidth-bound decode steps. | `[Mobile]` `[Decode]` `[Schedule]` |
 | [AHASD: Asynchronous Heterogeneous Architecture for LLM Adaptive Drafting Speculative Decoding on Mobile Devices](https://arxiv.org/abs/2604.25326) |-|-|-| arXiv 2026 | Runs adaptive drafting and verifier work asynchronously across different mobile processors. | `[Mobile-GPU]` `[NPU]` `[Decode]` `[Schedule]` |
+
+[↑ Back to index](#contents)
 
 ## Low-bit kernels and quantization
 
@@ -146,6 +159,8 @@ System tags describe the kind of contribution:
 | [High-Throughput Non-uniformly Quantized 3-bit LLM Inference](https://doi.org/10.1145/3774934.3786423) |-|-|-| PPoPP 2026 | Designs inference support for non-uniform 3-bit representations instead of assuming uniform integer formats. | `[Quant]` `[Decode]` |
 | [BitLLM: Efficient Low-Bit, Conversion-Hiding LLM Decoding on Mobile GPUs](https://arxiv.org/abs/2611.00547) |Hangyu Zheng|-|University of Arizona; University of Georgia; Western Digital Research| arXiv 2026 | Hides quantized-to-floating conversion and regularizes memory access for low-bit decoding on mobile GPUs. | `[Mobile-GPU]` `[Quant]` `[KV]` `[Decode]` |
 | [SPARTA: A Sparse Ternary LLM Accelerator with Adaptive Attention and Unified Datapath for Long-Context Edge Inference](https://arxiv.org/abs/2610.34824) |-|-|-| arXiv 2026 | Uses a unified ternary linear and attention datapath with phase-aware sparse dataflow for long-context edge inference. | `[Edge]` `[Quant]` `[KV]` `[Prefill]` `[Decode]` |
+
+[↑ Back to index](#contents)
 
 ## Engines and runtimes
 
@@ -174,6 +189,8 @@ The support matrix is a starting point, not a conformance claim. Check the linke
 | [Building Fully On-Device GUI Agents with Mobile NPUs](https://arxiv.org/abs/2611.20772) |Zhe Dong|-|Beijing Institute of Technology; Tsinghua University| arXiv 2026 | Redesigns iterative GUI-agent inference around its long-input, short-output workload to run fully on a mobile NPU. | `[NPU]` `[Mobile]` `[Prefill]` `[Decode]` `[Engine]` |
 | [EngineAgent: Agentizing On-Device LLM Inference Engines with Inference Stack Hierarchy Awareness and Hardware Abilities](https://arxiv.org/abs/2611.14356) |Zhengxiang Huang|Chaoyue Niu|Alibaba Group; Shanghai Jiao Tong University| arXiv 2026 | Separates reusable engine and hardware knowledge from model-specific changes to automate model enablement across conversion, graphs, operators, and backends. | `[Mobile]` `[Engine]` `[Schedule]` |
 
+[↑ Back to index](#contents)
+
 ## Mobile-native model architectures
 
 | Work | First author | Corresponding author | Affiliation | Venue | Why it matters | Tags |
@@ -187,6 +204,8 @@ The support matrix is a starting point, not a conformance claim. Check the linke
 | [Empowering Hybrid Attention Models on NPUs](https://arxiv.org/abs/2609.32114) |-|-|-| arXiv 2026 | Adapts hybrid attention execution to NPU graph and operator constraints. | `[NPU]` `[Architecture]` `[Prefill]` `[Decode]` |
 
 Mamba-family and hybrid recurrent models reduce attention KV growth, but they still carry fixed recurrent state. Evaluate their memory benefit and numerical behavior on the target device path rather than assuming zero state cost.
+
+[↑ Back to index](#contents)
 
 ## Characterization, energy, and benchmarks
 
@@ -202,6 +221,8 @@ Mamba-family and hybrid recurrent models reduce attention KV growth, but they st
 | [MNN-LLM: A Generic Inference Engine for Fast Large Language Model Deployment on Mobile Devices](https://doi.org/10.1145/3700410.3702126) |-|-|-| ACM Multimedia Asia Workshops 2024 | Documents the MNN mobile LLM engine, including device deployment and runtime optimizations. | `[ARM-CPU]` `[Mobile-GPU]` `[Engine]` |
 | [Evaluating the Applicability of LLM Inference Optimizations on Apple Silicon](https://arxiv.org/abs/2610.31479) |-|-|-| arXiv 2026 | Compares KV pruning, speculative decoding, ported GPU kernels, and post-training quantization on Apple Silicon under a common decode workload. | `[ARM-CPU]` `[Mobile-GPU]` `[Char]` |
 | [EdgeKernelBench: Unified LLM-Driven Kernel Generation for Edge Backends](https://arxiv.org/abs/2610.24648) |-|-|-| arXiv 2026 | Connects a unified IR and hierarchical benchmark across fragmented edge hardware backends to evaluate LLM-generated edge kernels. | `[Edge]` `[Engine]` `[Char]` |
+
+[↑ Back to index](#contents)
 
 ## Reading paths
 
